@@ -1,0 +1,91 @@
+# PanguAgent 记忆系统配置
+# 三级记忆架构：短期(L1) / 长期(L2) / 经验(L3)
+
+# 通用设置
+memory:
+  # 是否启用记忆系统
+  enabled: true
+  
+  # 自动持久化开关（Agent 退出时自动保存所有记忆）
+  auto_persist_on_exit: true
+  
+  # 自动清理过期记忆的间隔（秒），0 表示禁用
+  auto_cleanup_interval: 3600
+
+# 短期记忆配置 (L1 - Session Context)
+short_term:
+  # 每个会话最大消息数
+  max_messages_per_session: 100
+  # 单条消息最大长度（字符数），超出则截断
+  max_message_length: 4096
+  # 磁盘持久化路径（JSON 格式）
+  storage_path: "~/.pangu/memory/short_term.json"
+  # 会话超时时间（秒），超时后自动归档
+  session_timeout: 86400
+
+# 长期记忆配置 (L2 - SQLite + Vector)
+long_term:
+  # 数据库存储路径
+  db_path: "~/.pangu/memory/long_term.db"
+  # 是否启用向量相似度搜索
+  enable_vector_search: true
+  # 向量维度（需与 embedding 模型一致）
+  vector_dimension: 768
+  # 最大记忆条目数（超过后按重要度淘汰）
+  max_entries: 100000
+  # 重要度衰减因子（每次未访问降低的值）
+  importance_decay_rate: 0.01
+  # 最小重要度阈值（低于此值被淘汰）
+  min_importance_threshold: 0.1
+  # 自动清理过期记忆的间隔（秒）
+  cleanup_interval: 3600
+
+# 经验记忆配置 (L3 - Markdown Files)
+experience:
+  # 存储根目录
+  storage_path: "~/.pangu/memory/experiences/"
+  # 文件扩展名
+  file_extension: ".md"
+  # 是否启用全文搜索
+  enable_fulltext_search: true
+  # 经验自动保存的分类
+  auto_save_categories:
+    - "task"
+    - "code"
+    - "configuration"
+    - "knowledge"
+    - "preference"
+    - "experience"
+
+# Embedding 配置
+embedding:
+  # 使用的 embedding 模型
+  model: "bge-m3"
+  # 向量维度
+  dimension: 1024
+  # 模型提供商：local / remote / ollama
+  provider: "ollama"
+  # Ollama 地址（provider=ollama 时生效）
+  ollama_base_url: "http://localhost:11434"
+  # OpenAI 地址（provider=remote 时生效）
+  api_base: "https://api.openai.com/v1"
+
+# 向量存储后端
+vector_store:
+  # 后端类型：sqlite / chromadb / faiss
+  backend: "sqlite"
+  # SQLite 向量存储路径
+  sqlite_path: "~/.pangu/memory/vectors.db"
+  # 余弦相似度阈值（低于此值被认为不相关）
+  similarity_threshold: 0.5
+  # 搜索结果最大返回数量
+  max_results: 20
+
+# 记忆优先级策略
+priority_strategy:
+  # 策略类型：importance / recency / hybrid
+  type: "hybrid"
+  # 重要度权重（hybrid 模式下）
+  importance_weight: 0.6
+  # 时效性权重（hybrid 模式下）
+  recency_weight: 0.4

@@ -1,0 +1,7 @@
+{
+  "Size": 1962,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\QUICKSTART.md",
+  "LastModified": "2026-06-30T10:48:13",
+  "Preview": "# PanguAgent 快速入门指南\n\n> 5分钟上手盘古Agent\n\n---\n\n## 第1步：安装 (1分钟)\n\n`\bash\n# 选择您的平台\n\n# Windows\nirm https://pangu-agent.dev/install.ps1 | iex\n\n# macOS\ncurl -fsSL https://pangu-agent.dev/install.sh | bash\n\n# Linux\ncurl -fsSL https://pangu-agent.dev/install.sh | bash\n\n# 或通过 Cargo\ncargo install pangu-agent\n`\n\n## 第2步：初始化 (1分钟)\n\n`\bash\n# 运行初始化向导\npangu init\n\n# 按提示完成：\n# 1. 选择默认模型（推荐 GPT-4）\n# 2. 输入 API 密钥\n# 3. 选择语言（中文/English）\n`\n\n## 第3步：首次对话 (1分钟)\n\n`\bash\n# 启动 CLI\npangu\n\n# 输入您的第一个请求\n> 你好，帮我写一个 Python 函数，计算斐波那契数列\n\n# ",
+  "Words": 185
+}

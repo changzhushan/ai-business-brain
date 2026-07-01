@@ -1,0 +1,22 @@
+{
+  "bundle": {
+    "targets": [
+      "all"
+    ],
+    "identifier": "dev.pangu-agent.desktop",
+    "active": true
+  },
+  "app": {
+    "securityCSP": "default-src 'self'",
+    "windows": []
+  },
+  "build": {
+    "tauriBeforeScript": "npm run build",
+    "distDir": "../dist",
+    "devPath": "http://localhost:1420"
+  },
+  "package": {
+    "name": "pangu-desktop",
+    "version": "0.1.0"
+  }
+}

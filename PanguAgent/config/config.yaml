@@ -1,0 +1,45 @@
+# PanguAgent 配置模板
+# 复制为 config.yaml 并修改
+
+# 默认模型
+default_model: gpt-4
+
+# 模型提供商配置
+providers:
+  openai:
+    api_key: ""
+    base_url: https://api.openai.com/v1
+  anthropic:
+    api_key: ""
+  ollama:
+    base_url: http://localhost:11434
+  qwen:
+    api_key: ""
+  ernie:
+    api_key: ""
+    secret_key: ""
+
+# 记忆配置
+memory:
+  short_term_max_messages: 100
+  long_term_storage: sqlite
+  long_term_path: ~/.pangu/memory.db
+  embedding_model: bge-m3
+
+# 工具配置
+tools:
+  default_timeout: 60
+  max_retries: 3
+  sandbox_enabled: true
+
+# 通讯平台配置
+messenger:
+  wechat:
+    enabled: false
+  telegram:
+    enabled: false
+  discord:
+    enabled: false
+
+# 语言设置
+language: zh-CN

@@ -1,0 +1,16 @@
+[package]
+name = "pangu-agent-team"
+version = "0.1.0"
+edition = "2021"
+authors = ["PanguAgent Contributors"]
+license = "Apache-2.0"
+description = "盘古Agent团队 - 多子Agent自动化协作"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+tracing = "0.1"
+tokio = { version = "1.35", features = ["full"] }
+uuid = { version = "1.6", features = ["v4"] }

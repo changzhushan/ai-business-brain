@@ -1,0 +1,155 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  VERSION: "0.1.0"
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build CLI
+        run: cargo build --release --package pangu-cli
+
+      - name: Build Desktop
+        working-directory: packages/pangu-desktop/src-tauri
+        run: cargo build --release
+        continue-on-error: true
+
+      - name: Package
+        shell: pwsh
+        run: |
+          mkdir dist/windows -Force
+          Copy-Item target/release/pangu.exe dist/windows/ -ErrorAction SilentlyContinue
+          Copy-Item target/release/pangu-desktop.exe dist/windows/ -ErrorAction SilentlyContinue
+          Compress-Archive -Path dist/windows/* -DestinationPath dist/pangu-agent-$env:VERSION-win64.zip
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangu-agent-windows
+          path: dist/pangu-agent-${{ env.VERSION }}-win64.zip
+
+  release-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build CLI
+        run: cargo build --release --package pangu-cli
+
+      - name: Package
+        run: |
+          mkdir -p dist/macos/PanguAgent.app/Contents/MacOS
+          cp target/release/pangu dist/macos/PanguAgent.app/Contents/MacOS/
+          cat > dist/macos/PanguAgent.app/Contents/Info.plist << EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleExecutable</key><string>pangu</string>
+            <key>CFBundleIdentifier</key><string>dev.pangu-agent</string>
+            <key>CFBundleName</key><string>PanguAgent</string>
+            <key>CFBundleVersion</key><string>${{ env.VERSION }}</string>
+            <key>CFBundleShortVersionString</key><string>${{ env.VERSION }}</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>LSMinimumSystemVersion</key><string>12.0</string>
+          </dict></plist>
+          EOF
+          hdiutil create -volname "PanguAgent" -srcfolder dist/macos/PanguAgent.app -ov -format UDZO dist/pangu-agent-${{ env.VERSION }}-arm64.dmg
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangu-agent-macos
+          path: dist/pangu-agent-${{ env.VERSION }}-arm64.dmg
+
+  release-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build CLI
+        run: cargo build --release --package pangu-cli
+
+      - name: Package
+        run: |
+          mkdir -p dist/linux/pangu-agent/bin
+          cp target/release/pangu dist/linux/pangu-agent/bin/
+          tar -czf dist/pangu-agent-${{ env.VERSION }}-linux-x64.tar.gz -C dist/linux/pangu-agent .
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangu-agent-linux
+          path: dist/pangu-agent-${{ env.VERSION }}-linux-x64.tar.gz
+
+  release-harmonyos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package HAP
+        run: |
+          mkdir -p dist/harmonyos/pangu-agent
+          mkdir -p dist/harmonyos/pangu-agent/entry/src/main/ets/default
+          mkdir -p dist/harmonyos/pangu-agent/entry/src/main/resources/base/element
+          mkdir -p dist/harmonyos/pangu-agent/entry/src/main/resources/base/profile
+          mkdir -p dist/harmonyos/pangu-agent/AppScope
+
+          cat > dist/harmonyos/pangu-agent/entry/src/main/module.json5 << 'EOF'
+          {
+            "module": {
+              "name": "pangu-agent",
+              "type": "entry",
+              "description": "PanguAgent AI Agent Runtime",
+              "mainElement": "MainAbility",
+              "deviceTypes": ["phone", "tablet", "2in1"],
+              "deliveryWithInstall": true,
+              "installationFree": false,
+              "abilities": [{
+                "name": "MainAbility",
+                "srcEntry": "./ets/default/Ability.ts",
+                "description": "PanguAgent Main Ability",
+                "icon": "$media:icon",
+                "label": "$string:app_name",
+                "startWindowIcon": "$media:icon",
+                "startWindowBackground": "#FFFFFF",
+                "visible": true
+              }]
+            }
+          }
+          EOF
+
+          cat > dist/harmonyos/pangu-agent/AppScope/app.json5 << 'EOF'
+          {
+            "app": {
+              "bundleName": "dev.pangu-agent",
+              "vendor": "PanguAgent",
+              "versionCode": 1,
+              "versionName": "${{ env.VERSION }}",
+              "minAPIVersion": 12,
+              "targetAPIVersion": 12
+            }
+          }
+          EOF
+
+          cd dist/harmonyos/pangu-agent
+          zip -r ../pangu-agent-release.hap entry AppScope
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangu-agent-harmonyos
+          path: dist/harmonyos/pangu-agent-release.hap

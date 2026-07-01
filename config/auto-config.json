@@ -1,0 +1,154 @@
+{
+    // ============================================================
+    // AI 商业大脑 — 自动化配置中心
+    // 最后更新: 2026-06-28
+    // ============================================================
+
+    // === 基础设置 ===
+    "project": {
+        "name": "AI-Business-Brain",
+        "root": "E:\\Business woark\\Ai business brain",
+        "notes_dir": "notes",
+        "scripts_dir": "scripts",
+        "config_dir": "config",
+        "logs_dir": "logs",
+        "data_dir": "data"
+    },
+
+    // === 自动化调度设置 ===
+    "scheduler": {
+        // 是否启用自动化守护进程
+        "enabled": true,
+        // 守护进程轮询间隔（秒）
+        "poll_interval_seconds": 300,
+        // 日志级别: DEBUG / INFO / WARN / ERROR
+        "log_level": "INFO",
+        // 最大日志文件大小（MB），超出自动轮转
+        "max_log_size_mb": 50,
+        // 保留日志天数
+        "log_retention_days": 30
+    },
+
+    // === 数据同步设置 ===
+    "sync": {
+        // 是否启用 Git 自动同步
+        "git_auto_sync": true,
+        // 同步间隔（分钟）
+        "sync_interval_minutes": 30,
+        // 自动提交的笔记目录
+        "watch_dirs": ["notes", "prompthub"],
+        // 忽略的文件模式
+        "ignore_patterns": [".obsidian/**", "*.tmp", "*.bak", ".DS_Store"],
+        // Git 远程仓库地址（可选，留空则仅本地提交）
+        "remote_url": "",
+        // Git 用户名和邮箱
+        "git_user": "admin",
+        "git_email": ""
+    },
+
+    // === 健康监控设置 ===
+    "monitoring": {
+        // 磁盘使用率阈值（百分比），超过则告警
+        "disk_usage_threshold": 90,
+        // 内存使用率阈值（百分比）
+        "memory_usage_threshold": 85,
+        // CPU 使用率阈值（百分比）
+        "cpu_usage_threshold": 80,
+        // 网络延迟阈值（毫秒）
+        "network_latency_threshold_ms": 200,
+        // 检测目标 IP（用于网络检测）
+        "network_check_targets": ["223.5.5.5", "114.114.114.114"],
+        // 监控数据保存路径
+        "metrics_file": "logs/metrics.json"
+    },
+
+    // === Agent 自动触发设置 ===
+    "agent_trigger": {
+        // 是否启用关键词触发
+        "keyword_enabled": true,
+        // 关键词触发配置文件
+        "keywords_file": "config/agent-keywords.json",
+        // 事件触发配置文件
+        "events_file": "config/agent-events.json",
+        // 触发冷却时间（秒），防止重复触发
+        "cooldown_seconds": 60,
+        // 最大并发 Agent 数量
+        "max_concurrent_agents": 3
+    },
+
+    // === 业务数据采集设置 ===
+    "data_collection": {
+        // 采集任务配置文件
+        "tasks_file": "config/collection-tasks.json",
+        // 数据存储目录
+        "storage_dir": "data/collections",
+        // 默认采集间隔（小时）
+        "default_interval_hours": 6,
+        // 请求超时（秒）
+        "request_timeout_seconds": 30,
+        // User-Agent
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AI-Business-Brain/1.0"
+    },
+
+    // === 告警通知设置 ===
+    "alerts": {
+        // 邮件通知
+        "email": {
+            "enabled": false,
+            "smtp_server": "smtp.qq.com",
+            "smtp_port": 465,
+            "use_ssl": true,
+            "username": "",
+            "password": "",
+            "from": "",
+            "to": []
+        },
+        // 钉钉机器人
+        "dingtalk": {
+            "enabled": false,
+            "webhook": "",
+            "secret": ""
+        },
+        // 企业微信机器人
+        "wecom": {
+            "enabled": false,
+            "webhook": ""
+        },
+        // 飞书机器人
+        "feishu": {
+            "enabled": false,
+            "webhook": ""
+        },
+        // Telegram Bot
+        "telegram": {
+            "enabled": false,
+            "bot_token": "",
+            "chat_id": ""
+        },
+        // 本地日志告警（始终启用）
+        "local_log": {
+            "enabled": true,
+            "alert_file": "logs/alerts.log"
+        }
+    },
+
+    // === 预置采集任务示例 ===
+    "sample_tasks": {
+        "daily_news": {
+            "name": "每日新闻摘要",
+            "type": "web_scrape",
+            "url": "",
+            "interval_hours": 12,
+            "output": "notes/research/news/",
+            "enabled": false
+        },
+        "competitor_monitor": {
+            "name": "竞品动态监控",
+            "type": "api_fetch",
+            "url": "",
+            "interval_hours": 6,
+            "output": "notes/research/competitors/",
+            "enabled": false
+        }
+    }
+}

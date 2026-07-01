@@ -1,0 +1,7 @@
+{
+  "Size": 6611,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\DEVELOPER_GUIDE.md",
+  "LastModified": "2026-06-30T10:45:38",
+  "Preview": "# 开发者指南\n\n## 目录\n\n- [项目结构](#项目结构)\n- [开发环境](#开发环境)\n- [核心模块](#核心模块)\n- [添加新模型](#添加新模型)\n- [添加新通讯平台](#添加新通讯平台)\n- [添加新工具](#添加新工具)\n- [调试技巧](#调试技巧)\n- [发布流程](#发布流程)\n\n## 项目结构\n\n`\nPanguAgent/\n├── packages/\n│   ├── pangu-core/        # 核心引擎 (Rust)\n│   │   ├── src/\n│   │   │   ├── planner/    # 任务规划器\n│   │   │   ├── executor/   # 任务执行器\n│   │   │   ├── memory/     # 记忆系统\n│   │   │   ├── tools/      # 工具系统\n│   │   │   ├── router/     # 模型路由\n│   │   │   ├── sandbox/    # 安全沙箱\n│   │   │   ├── transport/  # 传输层\n│   ",
+  "Words": 685
+}

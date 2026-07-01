@@ -1,0 +1,45 @@
+# PanguAgent Default Configuration
+# Copy to ~/.pangu/config.yaml and edit
+
+# Default model to use
+default_model: gpt-4
+
+# Model providers
+providers:
+  openai:
+    api_key: ""
+    base_url: https://api.openai.com/v1
+  anthropic:
+    api_key: ""
+  ollama:
+    base_url: http://localhost:11434
+  qwen:
+    api_key: ""
+  ernie:
+    api_key: ""
+    secret_key: ""
+
+# Memory configuration
+memory:
+  short_term_max_messages: 100
+  long_term_storage: sqlite
+  long_term_path: ~/.pangu/memory.db
+  embedding_model: bge-m3
+
+# Tool configuration
+tools:
+  default_timeout: 60
+  max_retries: 3
+  sandbox_enabled: true
+
+# Messenger configuration
+messenger:
+  wechat:
+    enabled: false
+  telegram:
+    enabled: false
+  discord:
+    enabled: false
+
+# Language preference
+language: en-US

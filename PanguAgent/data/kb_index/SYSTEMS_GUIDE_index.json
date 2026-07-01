@@ -1,0 +1,7 @@
+{
+  "Size": 7528,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\SYSTEMS_GUIDE.md",
+  "LastModified": "2026-06-30T20:04:57",
+  "Preview": "# 盘古Agent 三大系统使用说明\n\n## 一、记忆持久化系统 (pangu-memory)\n\n### 架构概述\n三级记忆架构，混合存储（SQLite + Markdown文件）：\n\n`\n短期记忆 (Session)\n  ├── 当前会话对话历史\n  ├── 多会话支持\n  └── 自动裁剪超限消息\n\n长期记忆 (Persistent)\n  ├── SQLite数据库 (结构化存储)\n  ├── Markdown文件 (人类可读)\n  ├── 按分类索引\n  └── 自动衰减与晋升\n\n经验记忆 (Experience)\n  ├── 成功案例\n  ├── 失败案例\n  ├── 最佳实践\n  └── 模式学习\n`\n\n### 使用方式\n\n`\rust\nuse pangu_memory::{MemoryManager, MemoryEntry, MemoryCategory, MemoryTier};\n\n// 1. 创建记忆管理器\nlet mut manager = MemoryManager::new(\"./data/memory\");\n\n// 2. 添加记忆条目\nlet entry = M",
+  "Words": 603
+}

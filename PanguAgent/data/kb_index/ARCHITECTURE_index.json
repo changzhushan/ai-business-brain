@@ -1,0 +1,7 @@
+{
+  "Size": 4138,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\ARCHITECTURE.md",
+  "LastModified": "2026-06-30T10:46:05",
+  "Preview": "# PanguAgent 架构设计文档\n\n版本：v0.1.0\n最后更新：2026-06-30\n\n---\n\n## 1. 架构总览\n\nPanguAgent 采用分层架构设计，从外到内分为五个层次：\n\nPresentation Layer:\n  CLI Mode (ink!) | Desktop Mode (Tauri) | Web API (Axum)\n\nApplication Layer:\n  Task Management | Session Control | Plugin Orchestration\n\nCore Layer:\n  Planner | Executor | Memory | Tools | Router | Sandbox\n\nTransport Layer:\n  Stdio | TCP | HTTP | gRPC | WebSocket\n\nPlatform Abstraction Layer (PAL):\n  Windows | macOS | Linux | HarmonyOS\n\n---\n\n## 2. 核心模块详解\n\n### 2.1 Planner（规划器）\n\n负责",
+  "Words": 352
+}

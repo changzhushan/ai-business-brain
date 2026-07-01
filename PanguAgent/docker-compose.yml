@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  pangu-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/etc/pangu
+      - pangu-data:/home/pangu/.pangu
+    environment:
+      - MODEL_PROVIDER=ollama
+      - MODEL_ENDPOINT=http://host.docker.internal:11434
+      - PANGU_CONFIG=/etc/pangu/config.yaml
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  pangu-data:
+  ollama-data:

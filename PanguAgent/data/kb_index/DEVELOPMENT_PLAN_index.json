@@ -1,0 +1,7 @@
+{
+  "Size": 11219,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\DEVELOPMENT_PLAN.md",
+  "LastModified": "2026-06-30T10:46:35",
+  "Preview": "# PanguAgent 开发方案\n\n> **项目名称：** PanguAgent（盘古Agent）\n> **版本：** v0.1.0-draft\n> **创建日期：** 2026-06-30\n> **状态：** 方案设计阶段\n\n---\n\n## 一、项目概述\n\n### 1.1 项目愿景\n\n构建一个**全平台、开源、模块化**的 AI Agent 运行时框架，支持 CLI 命令行模式和桌面 GUI 模式，原生兼容 Windows、macOS、Linux 和 HarmonyOS（鸿蒙）四大操作系统。\n\n### 1.2 核心目标\n\n| 目标 | 描述 | 优先级 |\n|------|------|--------|\n| 跨平台兼容 | 一次编写，四端运行 | P0 |\n| CLI + Desktop 双模式 | 开发者用 CLI，普通用户用 Desktop | P0 |\n| 插件化架构 | 工具、技能、记忆系统均可热插拔 | P0 |\n| 多模型路由 | 支持 Ollama 本地模型 + 云端 API 无缝切换 | P1 |\n| 安全沙箱 | 工具执行隔离，防止恶意操作 | P1 |\n| 开",
+  "Words": 1121
+}

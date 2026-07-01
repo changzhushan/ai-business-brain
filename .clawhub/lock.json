@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "skills": {
+    "prd-skill": {
+      "version": "1.0.1",
+      "installedAt": 1782657553608
+    },
+    "aihot": {
+      "version": "0.1.1",
+      "installedAt": 1782657569147
+    },
+    "locateanything": {
+      "version": "1.0.0",
+      "installedAt": 1782657595477
+    },
+    "llama-llama3": {
+      "version": "1.0.1",
+      "installedAt": 1782657617993
+    },
+    "youtube-downloader-clipper": {
+      "version": "1.1.1",
+      "installedAt": 1782657653344
+    },
+    "deep-research-prime": {
+      "version": "0.1.0",
+      "installedAt": 1782657790515
+    },
+    "notebooklm-integration": {
+      "version": "1.0.1",
+      "installedAt": 1782657809139
+    },
+    "marketing-analytics": {
+      "version": "1.0.0",
+      "installedAt": 1782657836197
+    },
+    "story": {
+      "version": "2.0.0",
+      "installedAt": 1782657874694
+    },
+    "cocod": {
+      "version": "0.0.15",
+      "installedAt": 1782657890223
+    },
+    "gpt-image-2-toolkit": {
+      "version": "1.0.1",
+      "installedAt": 1782657974338
+    },
+    "terminal-session-replay": {
+      "version": "1.0.0",
+      "installedAt": 1782658132013
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "Size": 7088,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\VERSIONS.md",
+  "LastModified": "2026-06-30T10:42:26",
+  "Preview": "# PanguAgent 版本说明\n\n## 目录\n\n- [版本历史](#版本历史)\n- [版本类型](#版本类型)\n- [社区版 (Community Edition)](#社区版-community-edition)\n- [专业版 (Professional Edition)](#专业版-professional-edition)\n- [企业版 (Enterprise Edition)](#企业版-enterprise-edition)\n- [升级指南](#升级指南)\n- [兼容性说明](#兼容性说明)\n\n---\n\n## 版本历史\n\n### v0.1.0 (2026-06-30) - 初始版本\n\n**新增功能：**\n- 核心引擎基础架构\n- CLI 命令行模式\n- 基础 LLM 适配器（支持 20+ 模型）\n- 基础消息适配器（支持 15+ 平台）\n- 三级记忆系统\n- 插件系统框架\n- 多语言支持（支持 30+ 语种）\n- 跨平台编译（Windows/macOS/Linux）\n\n**修复问题：**\n- 无\n\n---\n\n## 版本类型\n\nPanguAgent 提供三个版本，满足不同用",
+  "Words": 797
+}

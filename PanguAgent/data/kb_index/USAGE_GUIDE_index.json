@@ -1,0 +1,7 @@
+{
+  "Size": 18976,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\USAGE_GUIDE.md",
+  "LastModified": "2026-06-30T10:49:00",
+  "Preview": "# PanguAgent 使用说明文档\n\n## 目录\n\n- [快速入门](#快速入门)\n- [CLI 使用说明](#cli-使用说明)\n- [Desktop 使用说明](#desktop-使用说明)\n- [模型配置](#模型配置)\n- [通讯平台配置](#通讯平台配置)\n- [工具使用](#工具使用)\n- [记忆系统](#记忆系统)\n- [插件系统](#插件系统)\n- [多Agent协作](#多agent协作)\n- [API 使用](#api-使用)\n- [高级功能](#高级功能)\n- [故障排除](#故障排除)\n- [常见问题](#常见问题)\n\n---\n\n## 快速入门\n\n### 1. 安装 PanguAgent\n\n`\bash\n# Windows (PowerShell)\nirm https://pangu-agent.dev/install.ps1 | iex\n\n# macOS/Linux\ncurl -fsSL https://pangu-agent.dev/install.sh | bash\n\n# 或通过 Cargo\ncargo install pangu-agent\n`\n\n##",
+  "Words": 2193
+}

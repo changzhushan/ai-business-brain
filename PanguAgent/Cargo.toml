@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "packages/pangu-core",
+    "packages/pangu-cli",
+    "packages/pangu-sdk",
+    "packages/pangu-plugins/sdk",
+    "packages/pangu-plugins/registry",
+    "packages/pangu-memory",
+    "packages/pangu-knowledge",
+    "packages/pangu-skill-manager",
+    "packages/pangu-agent-team",
+    "packages/pangu-desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["PanguAgent Contributors"]
+license = "Apache-2.0"
+repository = "https://github.com/pangu-agent/pangu-agent"
+homepage = "https://pangu-agent.dev"
+description = "Open-source cross-platform AI Agent runtime framework"
+keywords = ["agent", "ai", "cli", "desktop", "cross-platform"]
+categories = ["command-line-utilities", "api-bindings"]
+rust-version = "1.75"
+
+[workspace.dependencies]
+pangu-core = { path = "packages/pangu-core" }
+pangu-cli = { path = "packages/pangu-cli" }
+pangu-sdk = { path = "packages/pangu-sdk" }
+pangu-memory = { path = "packages/pangu-memory" }
+pangu-knowledge = { path = "packages/pangu-knowledge" }
+pangu-skill-manager = { path = "packages/pangu-skill-manager" }
+pangu-agent-team = { path = "packages/pangu-agent-team" }
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+tracing = "0.1"
+anyhow = "1.0"
+thiserror = "1.0"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4"] }
+dirs = "5.0"
+sha2 = "0.10"
+rusqlite = { version = "0.32", features = ["bundled"] }

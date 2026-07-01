@@ -1,0 +1,30 @@
+[package]
+name = "pangu-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+reqwest = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+dirs = { workspace = true }
+sha2 = { workspace = true }
+rusqlite = { version = "0.32", features = ["bundled"] }
+tantivy = "0.22"
+globwalk = "0.9"
+walkdir = "2.5"
+cron = "0.13"
+md5 = "0.7"
+rand = "0.8"
+regex = "1.10"
+indexmap = "2.2"
+time = { version = "0.3", features = ["macros", "formatting", "parsing", "serde"] }

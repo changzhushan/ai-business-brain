@@ -1,0 +1,7 @@
+.obsidian/
+node_modules/
+*.tmp
+*.bak
+.DS_Store
+logs/
+data/collections/

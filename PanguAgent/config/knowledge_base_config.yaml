@@ -1,0 +1,127 @@
+# PanguAgent 知识库自动化系统配置
+# 自动索引、RAG 检索增强生成、定时更新
+
+# 通用设置
+knowledge_base:
+  # 是否启用知识库
+  enabled: true
+  # 知识库名称
+  name: "pangu-knowledge-base"
+  # 知识库版本
+  version: "0.1.0"
+  # 是否与记忆系统联动（检索结果自动存入长期记忆）
+  link_with_memory: true
+
+# 文档源目录配置
+sources:
+  # 技能文档目录
+  skills:
+    - "packages/pangu-core/src/skills"
+    - "docs/skills"
+  # 最佳实践文档
+  best_practices:
+    - "docs/best_practices"
+    - "docs/patterns"
+  # 项目文档
+  documentation:
+    - "docs"
+    - "README.md"
+  # 自定义文档目录（可添加任意路径）
+  custom: []
+
+# 输出目录（索引文件存放位置）
+output:
+  # 索引文件目录
+  index_dir: "~/.pangu/knowledge_base/index"
+  # 缓存目录
+  cache_dir: "~/.pangu/knowledge_base/cache"
+  # 日志目录
+  log_dir: "~/.pangu/knowledge_base/logs"
+
+# 文档解析配置
+parsing:
+  # 文档分块大小（字符数）
+  chunk_size: 512
+  # 分块重叠（字符数），保证上下文连续性
+  chunk_overlap: 64
+  # 支持的文档扩展名
+  supported_extensions:
+    - "md"
+    - "txt"
+    - "rs"
+    - "toml"
+    - "yaml"
+    - "yml"
+    - "json"
+    - "py"
+    - "js"
+    - "ts"
+  # 是否解析代码文件中的注释
+  parse_code_comments: true
+  # 是否解析 Markdown front matter
+  parse_frontmatter: true
+
+# RAG 检索配置
+rag:
+  # 每次检索返回的最大文档数
+  top_k: 10
+  # 语义搜索向量维度（需与 embedding 模型一致）
+  vector_dimension: 1024
+  # 向量相似度阈值（低于此值不被返回）
+  similarity_threshold: 0.3
+  # 检索策略：keyword / vector / hybrid
+  search_strategy: "hybrid"
+  # 是否对检索结果进行重排序
+  rerank_enabled: true
+  # 重排序模型（为空时使用原始相关性评分）
+  rerank_model: ""
+  # RAG 上下文最大 token 数
+  max_context_tokens: 4096
+  # 是否自动将检索结果存入记忆系统
+  store_in_memory: true
+
+# 定时索引调度
+scheduler:
+  # 是否启用定时索引
+  enabled: true
+  # 调度模式：interval / cron
+  mode: "interval"
+  # 索引更新间隔（秒），mode=interval 时生效
+  interval_secs: 3600
+  # Cron 表达式，mode=cron 时生效
+  # 每天凌晨 2 点更新
+  cron_expression: "0 2 * * *"
+  # 增量更新（只索引修改过的文件）
+  incremental_update: true
+  # 后台更新线程池大小
+  worker_threads: 4
+
+# Embedding 配置（与 memory 共享但可独立配置）
+embedding:
+  # 使用的 embedding 模型
+  model: "bge-m3"
+  # 模型提供商：local / remote / ollama
+  provider: "ollama"
+  # Ollama 地址
+  ollama_base_url: "http://localhost:11434"
+  # API Key（远程提供商）
+  api_key: ""
+  # API Base URL
+  api_base: "https://api.openai.com/v1"
+  # 批量嵌入大小（一次请求处理的文档数）
+  batch_size: 32
+  # 重试次数
+  retry_count: 3
+  # 重试延迟（秒）
+  retry_delay: 2
+
+# 索引管理
+index_management:
+  # 最大索引文档数
+  max_docs: 10000
+  # 索引压缩（节省磁盘空间）
+  compress_index: true
+  # 自动备份索引（备份次数）
+  backup_count: 3
+  # 索引锁超时（秒），防止并发写入冲突
+  lock_timeout: 30

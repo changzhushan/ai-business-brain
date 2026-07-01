@@ -1,0 +1,11 @@
+﻿[package]
+name = "pangu-plugins-registry"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+pangu-core = { path = "../../pangu-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

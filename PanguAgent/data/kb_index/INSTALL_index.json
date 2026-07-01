@@ -1,0 +1,7 @@
+{
+  "Size": 3684,
+  "Path": "E:\\Business woark\\Ai business brain\\PanguAgent\\docs\\INSTALL.md",
+  "LastModified": "2026-06-30T10:50:22",
+  "Preview": "# PanguAgent 安装指南\n\n## 系统要求\n\n### Windows\n- 操作系统：Windows 10 或更高版本\n- 内存：至少 4GB RAM\n- 磁盘空间：至少 2GB 可用空间\n- WebView2 Runtime (Windows)\n\n### macOS\n- 操作系统：macOS 12 (Monterey) 或更高版本\n- 内存：至少 4GB RAM\n- 磁盘空间：至少 2GB 可用空间\n- Apple Silicon 或 Intel 处理器\n\n### Linux\n- 操作系统：Ubuntu 20.04+, Fedora 36+, Debian 11+\n- 内存：至少 4GB RAM\n- 磁盘空间：至少 2GB 可用空间\n- 图形界面（可选，用于 Desktop 模式）\n\n### HarmonyOS\n- 操作系统：HarmonyOS 4.0 或更高版本\n- 内存：至少 4GB RAM\n- 磁盘空间：至少 2GB 可用空间\n\n## 安装方式\n\n### 方式一：一键安装脚本\n\n#### Windows (PowerShell)\n```````powershell\n# ",
+  "Words": 344
+}
