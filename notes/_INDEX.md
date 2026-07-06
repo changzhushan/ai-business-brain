@@ -1,66 +1,171 @@
-# 知识库索引
+﻿# 鐭ヨ瘑搴撶储寮?
+> 鑷姩鐢熸垚浜?2026-07-07 03:13:58
+> 鍏?4 绡囩瑪璁?
+---
 
-> 自动生成于 2026-06-26 08:49:21
-> 共 14 篇笔记
+## 鎸夋爣棰樻帓搴?
+| 鏂囦欢鍚?| 鏍囬 | 鏍囩 | 瀛楁暟 | 澶у皬 | 淇敼鏃堕棿 |
+|--------|------|------|------|------|---------|| [7%20个核心%20Agent%20Skills%20安装指南与知识库.md](./7%20个核心%20Agent%20Skills%20安装指南与知识库.md) | 7 涓牳蹇?Agent Skills 瀹夎鎸囧崡涓庣煡璇嗗簱 | AgentSkills, Codex, AI宸ュ叿, 鎶, remote-debugging锛屽嬀閫 | 1243 | 14,592 | 2026-06-25 16:09 |
+| [README.md](./README.md) | AI 鍟嗕笟澶ц剳 鈥?鐭ヨ瘑搴撳鑸? | Agent鍗忎綔, 鏁堢巼浼樺寲, 鎶, 鍥, 鑷, 鐭ヨ瘑搴, 杩愮淮, 缂栫, 寮, 宸ュ叿鍒嗘瀽, Prompt, 鏁板, 鑲, 鍒涗笟, 鍟嗕笟妯, Codex, 鎺ュ崟娴佺, 鐜, 瀹夎, 鎻愮ず璇, 鎺ュ崟 | 174 | 2,912 | 2026-07-07 03:13 |
+| [_DECISIONS.md](./_DECISIONS.md) | 馃摑 鍐崇瓥鏃ュ織 |  | 51 | 870 | 2026-06-26 06:16 |
+| [_INDEX.md](./_INDEX.md) | 鐭ヨ瘑搴撶储寮? | AgentSkills, Agent鍗忎綔, AI宸ュ叿, Codex, Prompt, remote-debugging, remote-debugging锛屽嬀閫, 宸ュ叿鍒嗘瀽, 寮, 搴曞眰鍘熺悊, 杩愮淮, 瀹夎, 缂栫, 鍒涗笟, 鍟嗕笟妯, 鍥, 鎶, 鎺ュ崟, 鎺ュ崟娴佺, 鎻愮ず璇, 鏁堢巼浼樺寲, 鏁板, 鐜, 鐭ヨ瘑搴, 鑲, 鑷 | 655 | 7,546 | 2026-07-07 03:08 |
 
 ---
 
-## 按标题排序
-
-| 文件名 | 标题 | 标签 | 字数 | 大小 | 修改时间 |
-|--------|------|------|------|------|---------|| [_DECISIONS.md](./_DECISIONS.md) | 📝 决策日志 |  | 63 | 870 | 2026-06-26 06:16 |
-| [_INDEX.md](./_INDEX.md) | 知识库索引 | 编程学习, 底层原理, 技能安装, 技术实践, 开源项目, AgentSkills, AI工具, Codex, remote-debugging | 325 | 3,450 | 2026-06-26 08:06 |
-| [5款开发工具安装状态报告.md](./5款开发工具安装状态报告.md) | 5款开发工具安装状态报告 |  | 302 | 3,155 | 2026-06-26 05:59 |
-| [5款开发工具介绍与Codex接单流程.md](./5款开发工具介绍与Codex接单流程.md) | 5款开发工具介绍与 Codex 接单流程 |  | 204 | 3,281 | 2026-06-26 05:59 |
-| [7%20个核心%20Agent%20Skills%20安装指南与知识库.md](./7%20个核心%20Agent%20Skills%20安装指南与知识库.md) | 7 个核心 Agent Skills 安装指南与知识库 | AgentSkills, Codex, AI工具, 技能安装, remote-debugging | 1426 | 14,592 | 2026-06-25 16:09 |
-| [基于Codex自动化接单完整变现方案解读.md](./基于Codex自动化接单完整变现方案解读.md) | 基于Codex自动化接单完整变现方案解读 |  | 198 | 4,705 | 2026-06-26 04:34 |
-| [技能团队培训计划.md](./技能团队培训计划.md) | 技能团队培训计划与自动优化方案 |  | 9 | 134 | 2026-06-25 15:43 |
-| [技能团队培训计划与自动优化方案.md](./技能团队培训计划与自动优化方案.md) | 技能团队培训计划与自动优化方案 |  | 1337 | 11,246 | 2026-06-26 06:27 |
-| [优化方案-协作效率提升.md](./优化方案-协作效率提升.md) | 🚀 Agent 协作效率优化方案 |  | 234 | 2,192 | 2026-06-26 08:06 |
-| [知识库自动化运行与升级方案.md](./知识库自动化运行与升级方案.md) | 知识库自动化运行与升级方案 |  | 522 | 6,024 | 2026-06-25 16:15 |
-| [AI原生服务公司创业指南.md](./AI原生服务公司创业指南.md) | AI原生服务公司创业指南 |  | 339 | 4,838 | 2026-06-25 16:53 |
-| [Build%20Your%20Own%20X%20从零构建技术实战指南.md](./Build%20Your%20Own%20X%20从零构建技术实战指南.md) | Build Your Own X —— 从零构建一切技术的实战指南 | 编程学习, 开源项目, 底层原理, 技术实践 | 756 | 6,323 | 2026-06-25 08:10 |
-| [Codex接单三套提示词模板.md](./Codex接单三套提示词模板.md) | Codex 接单三套提示词模板 |  | 213 | 4,133 | 2026-06-26 06:00 |
-| [prompthub-分析.md](./prompthub-分析.md) | PromptHub 工具分析 |  | 415 | 4,094 | 2026-06-26 08:49 |
-
----
-
-## 按标签分组
-### #编程学习
-- _INDEX.md
-- Build Your Own X 从零构建技术实战指南.md
-
-### #底层原理
-- _INDEX.md
-- Build Your Own X 从零构建技术实战指南.md
-
-### #技能安装
-- _INDEX.md
+## 鎸夋爣绛惧垎缁?### #
 - 7 个核心 Agent Skills 安装指南与知识库.md
-
-### #技术实践
+- 7 个核心 Agent Skills 安装指南与知识库.md
+- 7 个核心 Agent Skills 安装指南与知识库.md
+- 7 个核心 Agent Skills 安装指南与知识库.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
+- README.md
 - _INDEX.md
-- Build Your Own X 从零构建技术实战指南.md
-
-### #开源项目
 - _INDEX.md
-- Build Your Own X 从零构建技术实战指南.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
+- _INDEX.md
 
 ### #AgentSkills
-- _INDEX.md
 - 7 个核心 Agent Skills 安装指南与知识库.md
+- _INDEX.md
 
-### #AI工具
+### #Agent鍗忎綔
+- README.md
 - _INDEX.md
+
+### #AI宸ュ叿
 - 7 个核心 Agent Skills 安装指南与知识库.md
+- _INDEX.md
 
 ### #Codex
-- _INDEX.md
 - 7 个核心 Agent Skills 安装指南与知识库.md
+- README.md
+- _INDEX.md
+
+### #Prompt
+- README.md
+- _INDEX.md
 
 ### #remote-debugging
 - _INDEX.md
+
+### #remote-debugging锛屽嬀閫
 - 7 个核心 Agent Skills 安装指南与知识库.md
+- _INDEX.md
+
+### #宸ュ叿鍒嗘瀽
+- README.md
+- _INDEX.md
+
+### #寮
+- README.md
+- _INDEX.md
+
+### #搴曞眰鍘熺悊
+- _INDEX.md
+
+### #杩愮淮
+- README.md
+- _INDEX.md
+
+### #瀹夎
+- README.md
+- _INDEX.md
+
+### #缂栫
+- README.md
+- _INDEX.md
+
+### #鍒涗笟
+- README.md
+- _INDEX.md
+
+### #鍟嗕笟妯
+- README.md
+- _INDEX.md
+
+### #鍥
+- README.md
+- _INDEX.md
+
+### #鎶
+- 7 个核心 Agent Skills 安装指南与知识库.md
+- README.md
+- _INDEX.md
+
+### #鎺ュ崟
+- README.md
+- _INDEX.md
+
+### #鎺ュ崟娴佺
+- README.md
+- _INDEX.md
+
+### #鎻愮ず璇
+- README.md
+- _INDEX.md
+
+### #鏁堢巼浼樺寲
+- README.md
+- _INDEX.md
+
+### #鏁板
+- README.md
+- _INDEX.md
+
+### #鐜
+- README.md
+- _INDEX.md
+
+### #鐭ヨ瘑搴
+- README.md
+- _INDEX.md
+
+### #鑲
+- README.md
+- _INDEX.md
+
+### #鑷
+- README.md
+- _INDEX.md
 
 ---
-*此文件由 scripts/knowledge-index.ps1 自动生成，请勿手动编辑*
+*姝ゆ枃浠剁敱 scripts/knowledge-index.ps1 鑷姩鐢熸垚锛岃鍕挎墜鍔ㄧ紪杈?

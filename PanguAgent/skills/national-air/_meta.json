@@ -1,0 +1,13 @@
+{
+  "ownerId": "national-air",
+  "slug": "national-air",
+  "version": "1.0.0",
+  "name": "National Air",
+  "description": "全能 AI Agent · 多系统自动安装/配置/集成 Claude + Hermes + OpenClaw + 国内外大模型",
+  "author": "National Air Team",
+  "license": "MIT",
+  "publishedAt": 1746288000000,
+  "tags": ["installer", "cross-platform", "openclaw", "hermes", "claude", "ai-integration"],
+  "categories": ["agent", "devops", "configuration"],
+  "minOpenClawVersion": "2026.4.0"
+}
